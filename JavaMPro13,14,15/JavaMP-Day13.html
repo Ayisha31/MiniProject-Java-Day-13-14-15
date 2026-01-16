@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>6 Mini Projects</title>
+<style>
+body{font-family:Arial;margin:20px;background:#f0f0f0;}
+.project{margin:10px;padding:20px;background:white;}
+input,select{margin:5px;padding:8px;}
+button{margin:5px;padding:8px;background:#4CAF50;color:white;border:none;}
+.card{border:1px solid #ddd;padding:10px;margin:5px;display:inline-block;}
+</style>
+</head>
+<body>
+
+<h1>Mini Projects</h1>
+
+<!-- Project 1: Product Catalog -->
+<div class="project">
+<h2>🛍️ Product Catalog</h2>
+<input id="search1" placeholder="Search" onkeyup="search1()">
+<select onchange="filter1()" id="filter1">
+<option>All</option><option>Below $500</option>
+</select>
+<div id="products1"></div>
+</div>
+
+<!-- Project 2: Movie Search -->
+<div class="project">
+<h2>🎬 Movie Search</h2>
+<input id="movie2" placeholder="Movie name">
+<button onclick="movie2()">Search</button>
+<div id="result2"></div>
+</div>
+
+<!-- Project 3: Weather App -->
+<div class="project">
+<h2>☀️ Weather App</h2>
+<input id="city3" placeholder="City name">
+<button onclick="weather3()">Get Weather</button>
+<div id="result3"></div>
+</div>
+
+<!-- Project 4: Employee Manager -->
+<div class="project">
+<h2>👨‍💼 Employee Manager</h2>
+<input id="name4" placeholder="Name">
+<input id="job4" placeholder="Job">
+<button onclick="add4()">Add</button>
+<div id="list4"></div>
+</div>
+
+<!-- Project 5: Crypto Tracker -->
+<div class="project">
+<h2>💰 Crypto Tracker</h2>
+<button onclick="crypto5()">Load Prices</button>
+<div id="crypto5"></div>
+</div>
+
+<!-- Project 6: Country Explorer -->
+<div class="project">
+<h2>🌍 Country Explorer</h2>
+<input id="country6" placeholder="Country" onkeyup="country6()">
+<div id="result6"></div>
+</div>
+
+<script>
+// Project 1: Product Catalog
+let products=[
+{name:"Laptop",price:999,category:"Electronics"},
+{name:"Headphones",price:199,category:"Electronics"},
+{name:"Desk",price:299,category:"Furniture"},
+{name:"Phone",price:799,category:"Electronics"}
+];
+
+function showProducts1(list=products){
+let html="";
+list.forEach(p=>html+=`<div class="card">${p.name}<br>$${p.price}<br>${p.category}</div>`);
+document.getElementById("products1").innerHTML=html;
+}
+
+function search1(){
+let s=document.getElementById("search1").value.toLowerCase();
+let f=products.filter(p=>p.name.toLowerCase().includes(s));
+showProducts1(f);
+}
+
+function filter1(){
+let v=document.getElementById("filter1").value;
+if(v=="Below $500") showProducts1(products.filter(p=>p.price<500));
+else showProducts1(products);
+}
+
+showProducts1();
+
+// Project 2: Movie Search
+function movie2(){
+let m=document.getElementById("movie2").value;
+document.getElementById("result2").innerHTML=`
+<div class="card">
+<h3>${m} (2023)</h3>
+<p>Plot: A great movie about ${m}</p>
+<p>Rating: 7.5/10</p>
+</div>`;
+}
+
+// Project 3: Weather App
+function weather3(){
+let c=document.getElementById("city3").value;
+document.getElementById("result3").innerHTML=`
+<div class="card">
+<h3>${c} Weather</h3>
+<p>Temperature: 25°C</p>
+<p>Condition: Sunny</p>
+<p>Humidity: 65%</p>
+</div>`;
+}
+
+// Project 4: Employee Manager
+let employees=JSON.parse(localStorage.getItem("emp"))||[
+{name:"John",job:"Developer"},
+{name:"Sarah",job:"Manager"}
+];
+
+function showEmployees4(){
+let html="";
+employees.forEach((e,i)=>html+=`<div class="card">${e.name}<br>${e.job} <button onclick="delete4(${i})">X</button></div>`);
+document.getElementById("list4").innerHTML=html;
+localStorage.setItem("emp",JSON.stringify(employees));
+}
+
+function add4(){
+let n=document.getElementById("name4").value;
+let j=document.getElementById("job4").value;
+if(n&&j){
+employees.push({name:n,job:j});
+showEmployees4();
+document.getElementById("name4").value="";
+document.getElementById("job4").value="";
+}
+}
+
+function delete4(i){
+employees.splice(i,1);
+showEmployees4();
+}
+
+showEmployees4();
+
+// Project 5: Crypto Tracker
+function crypto5(){
+let data=[
+{name:"Bitcoin",price:"$45,000",change:"+2.5%"},
+{name:"Ethereum",price:"$3,200",change:"+1.8%"},
+{name:"Cardano",price:"$0.85",change:"-0.5%"}
+];
+let html="";
+data.forEach(c=>html+=`<div class="card">${c.name}<br>${c.price}<br><span style="color:${c.change.includes('+')?'green':'red'}">${c.change}</span></div>`);
+document.getElementById("crypto5").innerHTML=html;
+}
+
+// Project 6: Country Explorer
+let countries=[
+{name:"USA",capital:"Washington",population:"331M"},
+{name:"India",capital:"Delhi",population:"1.4B"},
+{name:"Japan",capital:"Tokyo",population:"125M"}
+];
+
+function country6(){
+let s=document.getElementById("country6").value.toLowerCase();
+let f=countries.filter(c=>c.name.toLowerCase().includes(s));
+let html="";
+f.forEach(c=>html+=`<div class="card">${c.name}<br>Capital: ${c.capital}<br>Population: ${c.population}</div>`);
+document.getElementById("result6").innerHTML=html;
+}
+</script>
+
+</body>
+</html>

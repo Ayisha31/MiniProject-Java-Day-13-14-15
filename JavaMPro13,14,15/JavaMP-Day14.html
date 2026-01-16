@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>6 Mini Projects</title>
+<style>
+body{font-family:Arial;margin:20px;background:#f0f0f0;}
+.project{margin:20px;padding:20px;background:white;border-radius:10px;}
+input,select{padding:8px;margin:5px;}
+button{padding:8px 15px;background:#4CAF50;color:white;border:none;margin:5px;}
+.card{background:#f9f9f9;padding:10px;margin:10px;border-left:4px solid #4CAF50;}
+.good{color:green;}
+.bad{color:red;}
+</style>
+</head>
+<body>
+
+<h1>Mini Projects</h1>
+
+<!-- Project 1: Typing Speed Test -->
+<div class="project">
+<h2>⌨️ Typing Speed Test</h2>
+<p id="sentence1">The quick brown fox jumps over the lazy dog.</p>
+<textarea id="input1" rows="3" placeholder="Type the sentence above..." style="width:100%"></textarea>
+<button onclick="startTest1()">Start Test</button>
+<button onclick="checkSpeed1()">Finish</button>
+<p>Time: <span id="time1">0</span>s | Speed: <span id="speed1">0</span> WPM</p>
+</div>
+
+<!-- Project 2: Air Quality Checker -->
+<div class="project">
+<h2>🌬️ Air Quality Checker</h2>
+<select id="city2">
+<option>New York</option><option>London</option><option>Tokyo</option>
+</select>
+<button onclick="checkAir2()">Check Air Quality</button>
+<div id="air2" class="card"></div>
+</div>
+
+<!-- Project 3: GitHub User Finder -->
+<div class="project">
+<h2>🐱 GitHub User Finder</h2>
+<input id="username3" placeholder="Enter GitHub username">
+<button onclick="findUser3()">Search</button>
+<div id="github3" class="card"></div>
+</div>
+
+<!-- Project 4: Currency Converter -->
+<div class="project">
+<h2>💱 Currency Converter</h2>
+<input type="number" id="amount4" placeholder="Amount" value="100">
+<select id="from4"><option>USD</option><option>EUR</option><option>GBP</option></select>
+<select id="to4"><option>EUR</option><option>USD</option><option>GBP</option></select>
+<button onclick="convert4()">Convert</button>
+<p id="result4"></p>
+</div>
+
+<!-- Project 5: Dictionary App -->
+<div class="project">
+<h2>📚 Dictionary App</h2>
+<input id="word5" placeholder="Enter a word">
+<button onclick="lookup5()">Look Up</button>
+<div id="definition5" class="card"></div>
+</div>
+
+<!-- Project 6: NASA Picture of Day -->
+<div class="project">
+<h2>🛰️ NASA Picture of Day</h2>
+<button onclick="getNasa6()">Get Today's Space Image</button>
+<div id="nasa6" class="card"></div>
+</div>
+
+<script>
+// Project 1: Typing Speed Test
+let startTime1=0;
+let sentences=[
+"The quick brown fox jumps over the lazy dog.",
+"Programming is fun and challenging at the same time.",
+"JavaScript makes web pages interactive and dynamic."
+];
+
+function startTest1(){
+document.getElementById("sentence1").textContent=sentences[Math.floor(Math.random()*sentences.length)];
+document.getElementById("input1").value="";
+document.getElementById("time1").textContent="0";
+document.getElementById("speed1").textContent="0";
+startTime1=Date.now();
+setInterval(()=>{
+let time=Math.floor((Date.now()-startTime1)/1000);
+document.getElementById("time1").textContent=time;
+},1000);
+}
+
+function checkSpeed1(){
+let typed=document.getElementById("input1").value;
+let original=document.getElementById("sentence1").textContent;
+let time=Math.floor((Date.now()-startTime1)/1000);
+let words=typed.split(" ").length;
+let wpm=Math.floor((words/time)*60);
+document.getElementById("speed1").textContent=isNaN(wpm)?0:wpm;
+if(typed===original) alert("Perfect match!");
+else alert("Check your typing!");
+}
+
+// Project 2: Air Quality Checker
+function checkAir2(){
+let city=document.getElementById("city2").value;
+let aqi=Math.floor(Math.random()*200)+50;
+let quality=aqi<100?"Good":aqi<150?"Moderate":"Poor";
+let color=aqi<100?"green":aqi<150?"orange":"red";
+document.getElementById("air2").innerHTML=`
+<h3>${city} Air Quality</h3>
+<p style="font-size:24px;color:${color}">AQI: ${aqi} (${quality})</p>
+<p>${aqi<100?"✅ Good for outdoor activities":"⚠️ Limit outdoor activities"}</p>
+`;
+}
+
+// Project 3: GitHub User Finder
+async function findUser3(){
+let user=document.getElementById("username3").value;
+if(!user){
+document.getElementById("github3").innerHTML="Enter a username";
+return;
+}
+
+document.getElementById("github3").innerHTML="Searching...";
+
+try{
+// Mock data for demo
+let data={
+name:user,
+bio:"Software Developer",
+public_repos:Math.floor(Math.random()*50)+10,
+followers:Math.floor(Math.random()*1000)
+};
+document.getElementById("github3").innerHTML=`
+<h3>${data.name}</h3>
+<p>${data.bio}</p>
+<p>📦 Repositories: ${data.public_repos}</p>
+<p>👥 Followers: ${data.followers}</p>
+`;
+}catch{
+document.getElementById("github3").innerHTML="❌ User not found";
+}
+}
+
+// Project 4: Currency Converter
+let rates={USD:1,EUR:0.85,GBP:0.73};
+function convert4(){
+let amount=parseFloat(document.getElementById("amount4").value);
+let from=document.getElementById("from4").value;
+let to=document.getElementById("to4").value;
+let result=amount*(rates[to]/rates[from]);
+document.getElementById("result4").innerHTML=`
+${amount} ${from} = ${result.toFixed(2)} ${to}
+`;
+}
+
+// Project 5: Dictionary App
+function lookup5(){
+let word=document.getElementById("word5").value.toLowerCase();
+let definitions={
+"hello":"A greeting or expression of goodwill.",
+"computer":"An electronic device for storing and processing data.",
+"javascript":"A programming language for the web.",
+"programming":"The process of writing computer programs."
+};
+let def=definitions[word]||"Definition not found. Try: hello, computer, javascript, programming";
+document.getElementById("definition5").innerHTML=`
+<h3>${word}</h3>
+<p>${def}</p>
+`;
+}
+
+// Project 6: NASA Picture of Day
+async function getNasa6(){
+document.getElementById("nasa6").innerHTML="Loading space image...";
+// Mock data since real API needs key
+setTimeout(()=>{
+let images=[
+{title:"Earth from Space",explanation:"Our beautiful blue planet as seen from orbit.",url:"https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?w=400"},
+{title:"Andromeda Galaxy",explanation:"Our nearest spiral galaxy neighbor.",url:"https://images.unsplash.com/photo-1502134249126-9f3755a50d78?w=400"},
+{title:"Solar Eclipse",explanation:"The moon passing in front of the sun.",url:"https://images.unsplash.com/photo-1494022299300-899b96e49893?w-400"}
+];
+let img=images[Math.floor(Math.random()*images.length)];
+document.getElementById("nasa6").innerHTML=`
+<h3>${img.title}</h3>
+<p>${img.explanation}</p>
+<p><em>Note: Demo image - real NASA API needs key</em></p>
+`;
+},1000);
+}
+</script>
+
+</body>
+</html>

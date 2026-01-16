@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Error Handling Projects</title>
+<style>
+body{font-family:Arial;margin:20px;background:#f5f5f5;}
+.project{background:white;padding:20px;margin:15px;border-radius:10px;}
+input{padding:8px;margin:5px;width:200px;}
+button{padding:8px 15px;background:#4CAF50;color:white;border:none;margin:5px;}
+.error{color:red;font-size:12px;}
+.log{background:#333;color:#0f0;padding:10px;margin:5px;font-family:monospace;}
+</style>
+</head>
+<body>
+
+<h1>Mini Projects</h1>
+
+<!-- Project 1: Registration Form -->
+<div class="project">
+<h2>1. User Registration Form</h2>
+<input id="name1" placeholder="Name"><br>
+<input id="email1" placeholder="Email"><br>
+<input type="password" id="pass1" placeholder="Password"><br>
+<button onclick="validate1()">Register</button>
+<div id="errors1"></div>
+</div>
+
+<!-- Project 2: API Response Logger -->
+<div class="project">
+<h2>2. API Response Logger</h2>
+<button onclick="fakeApi2('success')">Test Success API</button>
+<button onclick="fakeApi2('fail')">Test Fail API</button>
+<button onclick="showLogs2()">Show Logs</button>
+<div id="logs2" class="log"></div>
+</div>
+
+<!-- Project 3: Calculator -->
+<div class="project">
+<h2>3. Calculator with Error Handling</h2>
+<input id="num3a" type="number" value="10">
+<select id="op3">
+<option>+</option><option>-</option><option>*</option><option>/</option>
+</select>
+<input id="num3b" type="number" value="2">
+<button onclick="calculate3()">Calculate</button>
+<p id="result3"></p>
+</div>
+
+<!-- Project 4: Debugging Dashboard -->
+<div class="project">
+<h2>4. Debugging Dashboard</h2>
+<button onclick="logError4()">Log Test Error</button>
+<button onclick="showErrors4()">Show All Errors</button>
+<button onclick="clearErrors4()">Clear Errors</button>
+<div id="errors4" class="log"></div>
+</div>
+
+<!-- Project 5: Form Validator -->
+<div class="project">
+<h2>5. Advanced Form Validator</h2>
+<input id="name5" placeholder="Name"><br>
+<input id="age5" placeholder="Age"><br>
+<input id="email5" placeholder="Email"><br>
+<input type="password" id="pass5" placeholder="Password"><br>
+<button onclick="validate5()">Validate</button>
+<div id="errors5"></div>
+</div>
+
+<!-- Project 6: Error Logging System -->
+<div class="project">
+<h2>6. Error Logging System</h2>
+<input id="logMsg6" placeholder="Log message">
+<select id="logType6">
+<option>info</option><option>warn</option><option>error</option>
+</select>
+<button onclick="addLog6()">Add Log</button>
+<button onclick="showLogs6()">Show Logs</button>
+<div id="logs6" class="log"></div>
+</div>
+
+<script>
+// Project 1: Registration Form
+function validate1(){
+document.getElementById("errors1").innerHTML="";
+try{
+let name=document.getElementById("name1").value;
+let email=document.getElementById("email1").value;
+let pass=document.getElementById("pass1").value;
+if(!name) throw "Name is required";
+if(!email.includes("@")) throw "Invalid email";
+if(pass.length<6) throw "Password too short";
+alert("Registration successful!");
+}catch(error){
+document.getElementById("errors1").innerHTML=`<div class="error">❌ ${error}</div>`;
+}
+}
+
+// Project 2: API Response Logger
+function fakeApi2(type){
+try{
+if(type==='fail') throw "API Error 404: Not Found";
+console.log("API call successful");
+localStorage.setItem("api_log",new Date()+": Success");
+alert("API Success!");
+}catch(error){
+console.error("API Failed:",error);
+localStorage.setItem("api_log",new Date()+": "+error);
+alert("API Failed!");
+}
+}
+function showLogs2(){
+let log=localStorage.getItem("api_log")||"No logs yet";
+document.getElementById("logs2").textContent=log;
+}
+
+// Project 3: Calculator
+function calculate3(){
+try{
+let a=parseFloat(document.getElementById("num3a").value);
+let b=parseFloat(document.getElementById("num3b").value);
+let op=document.getElementById("op3").value;
+let result;
+if(isNaN(a)||isNaN(b)) throw "Enter valid numbers";
+if(op==="/"&&b===0) throw "Cannot divide by zero";
+if(op==="+") result=a+b;
+if(op==="-") result=a-b;
+if(op==="*") result=a*b;
+if(op==="/") result=a/b;
+document.getElementById("result3").innerHTML=`Result: ${result}`;
+}catch(error){
+document.getElementById("result3").innerHTML=`<span class="error">Error: ${error}</span>`;
+}
+}
+
+// Project 4: Debugging Dashboard
+let errorLog4=[];
+function logError4(){
+let error="Test error at "+new Date().toLocaleTimeString();
+console.error(error);
+errorLog4.push(error);
+localStorage.setItem("error_log",JSON.stringify(errorLog4));
+alert("Error logged!");
+}
+function showErrors4(){
+let errors=JSON.parse(localStorage.getItem("error_log"))||[];
+document.getElementById("errors4").innerHTML=errors.map(e=>"❌ "+e).join("<br>");
+}
+function clearErrors4(){
+localStorage.removeItem("error_log");
+errorLog4=[];
+document.getElementById("errors4").innerHTML="";
+}
+
+// Project 5: Form Validator with Custom Errors
+class InvalidEmailError extends Error{
+constructor(message){super(message);this.name="InvalidEmailError";}
+}
+class WeakPasswordError extends Error{
+constructor(message){super(message);this.name="WeakPasswordError";}
+}
+
+function validate5(){
+document.getElementById("errors5").innerHTML="";
+try{
+let name=document.getElementById("name5").value;
+let age=parseInt(document.getElementById("age5").value);
+let email=document.getElementById("email5").value;
+let pass=document.getElementById("pass5").value;
+if(!name) throw "Name required";
+if(!age||age<18||age>100) throw "Age must be 18-100";
+if(!email.includes("@")||!email.includes(".")) throw new InvalidEmailError("Invalid email format");
+if(pass.length<6) throw new WeakPasswordError("Password too weak");
+alert("All validations passed!");
+}catch(error){
+let msg=error.name?`${error.name}: ${error.message}`:error;
+document.getElementById("errors5").innerHTML=`<div class="error">❌ ${msg}</div>`;
+}
+}
+
+// Project 6: Error Logging System
+let logs6=[];
+function addLog6(){
+let msg=document.getElementById("logMsg6").value;
+let type=document.getElementById("logType6").value;
+let time=new Date().toLocaleTimeString();
+logs6.push({time,type,msg});
+if(type==="info") console.log(time+": "+msg);
+if(type==="warn") console.warn(time+": "+msg);
+if(type==="error") console.error(time+": "+msg);
+localStorage.setItem("logs",JSON.stringify(logs6));
+}
+function showLogs6(){
+logs6=JSON.parse(localStorage.getItem("logs"))||[];
+document.getElementById("logs6").innerHTML=logs6.map(l=>
+`[${l.time}] ${l.type.toUpperCase()}: ${l.msg}`
+).join("<br>");
+}
+</script>
+
+</body>
+</html>
